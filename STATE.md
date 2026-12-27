@@ -12,7 +12,7 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-223` = `01eb3e6a`（第223轮：遗留 bug 修复 —— X4 桌面别名 + 208 AI 探活降级）
+- **分支/提交**：`local-223` = `fc6beda7`（第223轮：遗留 bug 修复 —— X4 桌面别名 + 208 AI 探活降级；补记 `fc6beda7` 对齐报告数字）
 - **回归**：`code-quality-audit/regress/run_all.py` → **201 套件 / 8743 判据 / 全 IDENTICAL / FAIL=0**
 - **最近一轮**：第223轮（完成）。要点：`_aliases.json` 补「电脑桌面」「桌面」→ desktop；`api_client.py` 加 `_tcp_probe`/`probe()`/`_log_unreachable()` 探活失败快速失败；`main.py` 加 `_ai_notice` 信号 + `_on_ai_notice` 60 秒节流气泡；新 `check223` 20 条；`_LOCAL_AI_NOISE` 补「探活失败」；`baseline.json` 更新 10 键。详见 `memory/project/logs/2026-12-27.md`。
 
