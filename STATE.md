@@ -12,9 +12,10 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-224` = `d4120503`（第224轮：附身宿主范围扩大 51 个）
-- **回归**：`code-quality-audit/regress/run_all.py` → **201 套件 / 8771 判据 / 全 IDENTICAL / FAIL=0**
-- **最近一轮**：第224轮（完成）。要点：`possession.py` 的 `POSSESSION_KINDS` 3 → 51（全 `KIND_CONSENT`：Deltarune 主角团 3 + 各章主线 Boss 7 + UT 系列 40 + os_niko 1）；`check82`/`check84` 对账口径更新（`_EXPECT_224`、负控制换 berdly/rouxls/os_the_world_machine）；`baseline.json` 更新 10 键（check82/check84 + 8 个启动日志回显套件）；新 `probe224` 38 条。详见 `memory/project/logs/2026-12-27.md`。
+- **分支/提交**：`local-225` = `1c3ef8b8`（第225轮：光世界入口 + UT/UTY 融合 + Outertale 电梯）
+- **回归**：`code-quality-audit/regress/run_all.py` → **202 套件 / 8825 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第225轮（完成）。要点：`_routes.json` 2843 → 3302（+459：6 light_entry / 441 uty_doorway / 10 uty_link / 2 elevator_link，priority 9111~9569）；五章光世界各 1 扇 `obj_dark_door`；新 `_extra_ops.json`（239 场景 / 463 条）；`_link.json` wiring=wired；新模块 `elevator_ride.py`（74800ms 四拍）；`item_interact` 虚拟门/电梯 + `main` 四个方法；新套件 `check225`（47 条）；回归锁 20 余处引账。详见 `memory/project/logs/2026-12-27.md`。
+- **上一轮**：第224轮（完成）。要点：`possession.py` 的 `POSSESSION_KINDS` 3 → 51（全 `KIND_CONSENT`：Deltarune 主角团 3 + 各章主线 Boss 7 + UT 系列 40 + os_niko 1）；`check82`/`check84` 对账口径更新（`_EXPECT_224`、负控制换 berdly/rouxls/os_the_world_machine）；`baseline.json` 更新 10 键（check82/check84 + 8 个启动日志回显套件）；新 `probe224` 38 条。详见 `memory/project/logs/2026-12-27.md`。
 
 ## 下一轮（用户 2026-12-27 晚新反馈，待处理）
 
