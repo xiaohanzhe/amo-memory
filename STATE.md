@@ -12,17 +12,16 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-225` = `1c3ef8b8`（第225轮：光世界入口 + UT/UTY 融合 + Outertale 电梯）
-- **回归**：`code-quality-audit/regress/run_all.py` → **202 套件 / 8825 判据 / 全 IDENTICAL / FAIL=0**
-- **最近一轮**：第225轮（完成）。要点：`_routes.json` 2843 → 3302（+459：6 light_entry / 441 uty_doorway / 10 uty_link / 2 elevator_link，priority 9111~9569）；五章光世界各 1 扇 `obj_dark_door`；新 `_extra_ops.json`（239 场景 / 463 条）；`_link.json` wiring=wired；新模块 `elevator_ride.py`（74800ms 四拍）；`item_interact` 虚拟门/电梯 + `main` 四个方法；新套件 `check225`（47 条）；回归锁 20 余处引账。详见 `memory/project/logs/2026-12-27.md`。
-- **上一轮**：第224轮（完成）。要点：`possession.py` 的 `POSSESSION_KINDS` 3 → 51（全 `KIND_CONSENT`：Deltarune 主角团 3 + 各章主线 Boss 7 + UT 系列 40 + os_niko 1）；`check82`/`check84` 对账口径更新（`_EXPECT_224`、负控制换 berdly/rouxls/os_the_world_machine）；`baseline.json` 更新 10 键（check82/check84 + 8 个启动日志回显套件）；新 `probe224` 38 条。详见 `memory/project/logs/2026-12-27.md`。
+- **分支/提交**：`local-226` = `ab233e37`（第226轮：坠落偏俯视（只桌面）+ 删部位互动只留点击察觉）
+- **回归**：`code-quality-audit/regress/run_all.py` → **202 套件 / 8826 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第226轮（完成）。要点：`main.py` 新增 `_fall_ground_y`（= 起点 y + `_fall_projection_px`），`handle_fall` / `_update_bounce` 改走它、删 `_hit_launch`；甩飞/弹跳补写 `_fall_from_height`；`_dispatch_pet_event` 只认 `Gesture.PUSH` → `poke_default`；`mouseDoubleClickEvent` 删部位 `double_*`；`dialogue_ui` 删「抚摸/摸摸头/摸我」三条与 `_HARD_CMDS` 三词；锁对账 check162/check76/round6/round8_fling/s7 + baseline 12 键。详见 `memory/project/logs/2026-12-28.md`。
+- **上一轮**：第225轮（完成）。要点：`_routes.json` 2843 → 3302（+459：6 light_entry / 441 uty_doorway / 10 uty_link / 2 elevator_link，priority 9111~9569）；五章光世界各 1 扇 `obj_dark_door`；新 `_extra_ops.json`（239 场景 / 463 条）；`_link.json` wiring=wired；新模块 `elevator_ride.py`（74800ms 四拍）；`item_interact` 虚拟门/电梯 + `main` 四个方法；新套件 `check225`（47 条）；回归锁 20 余处引账。详见 `memory/project/logs/2026-12-27.md`。
 
-## 下一轮（用户 2026-12-27 晚新反馈，待处理）
+## 下一轮（待处理）
 
-1. **坠落效果**：偏俯视 2D 的坠落效果一直不行，总是掉到屏幕底下（这明明是侧视 2D）。用户澄清：**偏俯视只针对桌面**，其他世界遵循各自世界的规定。
-2. **删掉对各部位的互动**（摸头之类），只保留「点击他这样的能察觉到」（只是察觉到，不是对部位的特殊互动）。
-3. **「楼」也没做好**，记得看看。
-4. 用户想先看到场景系统的样子（已用 show_visual 展示结构图：10 章 / 85 区域 / 2168 场景 / 8 个 `scene_*` 模块 / 2843 条门边）。
+1. **「楼」也没做好**，记得看看（第226轮已派只读子代理诊断，排队中未返回；未改楼层代码）。
+2. **记忆审计（用户 2026-12-28）**：看记忆共享里的记忆，列出「用户想要但代码实现有偏差」的功能清单，**先别动手**，等用户决定。
+3. 已处理：坠落偏俯视（第226轮）、删部位互动（第226轮）、场景系统结构图（已展示）。
 
 ## 待拍板（§5，没裁定不许猜）
 
