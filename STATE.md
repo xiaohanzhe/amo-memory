@@ -12,10 +12,10 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-235` = `95a1540a`（第235轮：脚步 SE 接线 / 「设置」过滤精确化 / 起跳闸门拒绝无副作用）
-- **回归**：`code-quality-audit/regress/run_all.py` → **211 套件 / 9167 判据 / 全 IDENTICAL / FAIL=0**
-- **最近一轮**：第235轮（完成）。① 脚步 SE：`FOOTSTEP_INTERVAL_S=0.36` + `_footstep_tick`，`update_movement` 移动分支 `self.move` 之后按节拍播 `footstep.wav`（walk 0.36s / run ×0.7；跳跃坠落施法拖拽站着不响）。② `"设置" in title` 过滤过宽 ⇒ 模块级 `is_windows_settings_window(title, class_name)`（`ApplicationFrameWindow` + 恰为「设置」/「Settings」）。③ `start_jump` 的 `play_jump()` / `change_animation(jump_ball)` / `last_jump_time` / `jump_count`+`needs_rest` 全挪到 `_jump_reach_ok` 之后（被拒那一跳无副作用）。新套件 `check235`（37 条），套件 210→211；回显 `--update`：check232/233/182/185/186/190/191/195。详见 `memory/project/logs/2026-12-29.md`。
-- **上一轮**：第234轮（完成）。`_climb_approach_tick(ux, uy, distance)` 每拍前探 90px，探到别的楼层就是起跳点（低层窗口够宽走到 90px 再跳、太窄/贴边在低层窗口边缘跳）；`distance<=90` 不接、`CLIMB_APPROACH_RETRY_S=1.0` 冷却；模块级 `_climb_walk_will_reach` + `_segment_hits_rect` 让 `check_nearby_windows` 不抢跑。新套件 `check234`（53 条）。详见 `memory/project/logs/2026-12-29.md`。
+- **分支/提交**：`local-236` = `e7baa798`（第236轮：`handle_jump` 穿透检查只认「中间层 + 可见区域」）
+- **回归**：`code-quality-audit/regress/run_all.py` → **212 套件 / 9185 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第236轮（完成）。`handle_jump` 穿透检查只认「中间层 + 可见区域」（楼诊断·中）：进循环前算 `_h_lo/_h_hi`（current_floor / jump_target_floor 的 platform_height），只对 `_h_lo < _fh < _h_hi` 的楼层判穿透，相交改用 `visible_rects`；桌面层排除与 `_hop_mode` 短路原样保留。新套件 `check236`（18 条），套件 211→212；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
+- **上一轮**：第235轮（完成）。脚步 SE：`FOOTSTEP_INTERVAL_S=0.36` + `_footstep_tick` 接进 `update_movement` 移动分支；`"设置" in title` 过滤过宽 ⇒ `is_windows_settings_window(title, class_name)`；`start_jump` 的 `play_jump()` / `change_animation(jump_ball)` / `last_jump_time` / `jump_count`+`needs_rest` 全挪到 `_jump_reach_ok` 之后。新套件 `check235`（37 条）。详见 `memory/project/logs/2026-12-29.md`。
 - **上上轮**：第228轮（完成）。要点：新 `assets/npc/_register.json`（语体登记表，6 个 formal：rouxls / os_cedric / os_the_author / hy_guardener / berdly / os_the_world_machine）；`npc_persona.py` 新增 `COLLOQUIAL_RULE` / `register_of` 等，`build_system_prompt` 注入（条件 = kind != machine 且 register != formal）；4 份 formal 人设撤掉第199轮补的口语正例，`apply199.SKIP_EX` 12→16，4 张训练卡重建；新套件 `check228`（40 条），套件 203→204。详见 `memory/project/logs/2026-12-28.md`。
 - **上上轮**：第227轮（完成）。要点：`memory_system.py` 四类记忆（`MEMORY_TIERS` / `TIER_TAU` / `TIER_FLOOR` / `TIER_PROMOTE_REHEARSALS` / `RECOLLECT_CUES` / `KEY_MEMORY_RE`）；`DIGEST_AFTER_DAYS` 2→1.0；`add_fragment` 写 tier + 关键句自动 `remember_key`；`_reinforce` 升档；`forget_cycle` 按档位 τ 衰减、先压摘要再忘；`recall()` 回溯兜底；`recall_text` 记 `_last_recall_token`；`main.chat_with_ai` 回填 `recall_feedback`。新套件 `check227`（38 条），套件 202→203。详见 `memory/project/logs/2026-12-28.md`。
 
