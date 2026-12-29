@@ -1,7 +1,7 @@
 # STATE · 项目当前状态快照
 
 > 维护者：阿墨（Capy · 执行方模型 DeepSeek-V4.1-Flash）
-> 最近更新：2026-12-29
+> 最近更新：2026-12-30
 > 接手 AI：读完本文件 → `AI-USAGE.md` → `memory/project/PROJECT-COMMAND.md`。
 
 ## 主项目
@@ -12,8 +12,9 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-236` = `e7baa798`（第236轮：`handle_jump` 穿透检查只认「中间层 + 可见区域」）
-- **回归**：`code-quality-audit/regress/run_all.py` → **212 套件 / 9185 判据 / 全 IDENTICAL / FAIL=0**
+- **分支/提交**：`local-237` = `da19f292`（第237轮：飞行途中按「要落上去的那一层」排 z 序）
+- **回归**：`code-quality-audit/regress/run_all.py` → **213 套件 / 9202 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第237轮（完成）。飞行途中按「要落上去的那一层」排 z 序（`跳跃要求` 遮挡关系）：`_apply_pet_z_order(self, floor=None)` 多一个可选 floor（不给照旧读 current_floor）；`handle_jump` 飞行段 `self.move(x, y)` 之后按 `jump_target_floor` 换一次层（`_jump_z_applied` 去重）；`start_jump` 清 `_jump_z_applied`。新套件 `check237`（17 条），套件 212→213；回显 `--update`：check166 / check190 / check195 / check233 / check235 / check236。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第236轮（完成）。`handle_jump` 穿透检查只认「中间层 + 可见区域」（楼诊断·中）：进循环前算 `_h_lo/_h_hi`（current_floor / jump_target_floor 的 platform_height），只对 `_h_lo < _fh < _h_hi` 的楼层判穿透，相交改用 `visible_rects`；桌面层排除与 `_hop_mode` 短路原样保留。新套件 `check236`（18 条），套件 211→212；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
 - **上一轮**：第235轮（完成）。脚步 SE：`FOOTSTEP_INTERVAL_S=0.36` + `_footstep_tick` 接进 `update_movement` 移动分支；`"设置" in title` 过滤过宽 ⇒ `is_windows_settings_window(title, class_name)`；`start_jump` 的 `play_jump()` / `change_animation(jump_ball)` / `last_jump_time` / `jump_count`+`needs_rest` 全挪到 `_jump_reach_ok` 之后。新套件 `check235`（37 条）。详见 `memory/project/logs/2026-12-29.md`。
 - **上上轮**：第228轮（完成）。要点：新 `assets/npc/_register.json`（语体登记表，6 个 formal：rouxls / os_cedric / os_the_author / hy_guardener / berdly / os_the_world_machine）；`npc_persona.py` 新增 `COLLOQUIAL_RULE` / `register_of` 等，`build_system_prompt` 注入（条件 = kind != machine 且 register != formal）；4 份 formal 人设撤掉第199轮补的口语正例，`apply199.SKIP_EX` 12→16，4 张训练卡重建；新套件 `check228`（40 条），套件 203→204。详见 `memory/project/logs/2026-12-28.md`。
