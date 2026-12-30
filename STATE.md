@@ -12,8 +12,9 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-238` = `b09d0bf1`（第238轮：用户抽走楼板的坠落不受「落差 ≥ 2 层」门槛约束）
-- **回归**：`code-quality-audit/regress/run_all.py` → **214 套件 / 9218 判据 / 全 IDENTICAL / FAIL=0**
+- **分支/提交**：`local-239` = `794c0c05`（第239轮：`pick_insert_after_by_foot_y` 下沿并列取 z 序更靠后的那扇当锚点）
+- **回归**：`code-quality-audit/regress/run_all.py` → **215 套件 / 9232 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第239轮（完成）。`pick_insert_after_by_foot_y` 下沿并列时取 z 序更靠后的那扇当锚点（楼诊断·低「并列取 z 更前」）：`key = (bottom, -(w.get('z_order') or 0))`；`check178 A12` 语义修正（anchor 52→51，理由「宠物落在两者之后」原不成立）。新套件 `check239`（14 条），套件 214→215；回显 `--update`：check179。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第238轮（完成）。用户抽走楼板的坠落不受「落差 ≥ 2 层」门槛约束（楼诊断·中「关唯一窗口不 splat → fall_mad 被 idle 顶掉」）：`handle_gravity_fall` 落地条件多一条 `_fall_reason in FALL_MAD_REASONS` ⇒ 走 `trigger_splat()`（splat_mad 5s/3s）；层数门槛只管自己摔的。新套件 `check238`（16 条），套件 213→214；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第237轮（完成）。飞行途中按「要落上去的那一层」排 z 序（`跳跃要求` 遮挡关系）：`_apply_pet_z_order(self, floor=None)` 多一个可选 floor（不给照旧读 current_floor）；`handle_jump` 飞行段 `self.move(x, y)` 之后按 `jump_target_floor` 换一次层（`_jump_z_applied` 去重）；`start_jump` 清 `_jump_z_applied`。新套件 `check237`（17 条），套件 212→213；回显 `--update`：check166 / check190 / check195 / check233 / check235 / check236。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第236轮（完成）。`handle_jump` 穿透检查只认「中间层 + 可见区域」（楼诊断·中）：进循环前算 `_h_lo/_h_hi`（current_floor / jump_target_floor 的 platform_height），只对 `_h_lo < _fh < _h_hi` 的楼层判穿透，相交改用 `visible_rects`；桌面层排除与 `_hop_mode` 短路原样保留。新套件 `check236`（18 条），套件 211→212；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
