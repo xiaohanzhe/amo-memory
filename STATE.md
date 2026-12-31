@@ -12,8 +12,9 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-241` = `a27365b1`（第241轮：向上跳——相邻的上一层从四条边都能进（不穿墙））
-- **回归**：`code-quality-audit/regress/run_all.py` → **217 套件 / 9271 判据 / 全 IDENTICAL / FAIL=0**
+- **分支/提交**：`local-242` = `35a28a6b`（第242轮：walk_induced 不再把「新窗口盖在正在走路的宠物头上」当成「自己走上去」）
+- **回归**：`code-quality-audit/regress/run_all.py` → **218 套件 / 9286 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第242轮（完成）。`walk_induced` 不再把「新窗口盖在正在走路的宠物头上」当成「自己走上去」（楼诊断·中）：每拍记 `_cwm_prev_pos`，判据补「上一拍脚底是否已在新楼层可见区域里」（`_appeared_over`）。新套件 `check242`（15 条），套件 217→218；回显 `--update`：check190 / check195 / check232。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第241轮（完成）。向上跳——相邻的上一层从四条边都能进（用户口径 2026-12-31「能跳上上一层，但不能说穿墙的那种跳法」）：`FloorManager.adjacent_upper_floor` + `_nearest_floor_jump` 把相邻上一层显式加进候选（不过滤原有向上候选：round14 B2b 锁「从正下方跳最高的可见楼板」）；`_floor_entry_plan` 的「推得太远」改比落点处宠物中心（右边进不再被误拒）。新套件 `check241`（24 条），套件 216→217；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第240轮（完成）。楼层归属改用**脚底**（用户口径 2026-12-31「然后用脚底是对的」· 楼诊断·中）：模块级 `_foot_point(pet, pos=None)` = (x + w//2, y + h - 1)；`check_window_movement` 两处 `get_current_floor` 改走脚底。新套件 `check240`（15 条），套件 215→216；回显 `--update`：check232 / check182 / check185 / check186 / check190 / check191。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第239轮（完成）。`pick_insert_after_by_foot_y` 下沿并列时取 z 序更靠后的那扇当锚点（楼诊断·低「并列取 z 更前」）：`key = (bottom, -(w.get('z_order') or 0))`；`check178 A12` 语义修正（anchor 52→51，理由「宠物落在两者之后」原不成立）。新套件 `check239`（14 条），套件 214→215；回显 `--update`：check179。详见 `memory/project/logs/2026-12-29.md`。
