@@ -12,8 +12,9 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-240` = `248d5559`（第240轮：楼层归属改用脚底（底边中点））
-- **回归**：`code-quality-audit/regress/run_all.py` → **216 套件 / 9247 判据 / 全 IDENTICAL / FAIL=0**
+- **分支/提交**：`local-241` = `a27365b1`（第241轮：向上跳——相邻的上一层从四条边都能进（不穿墙））
+- **回归**：`code-quality-audit/regress/run_all.py` → **217 套件 / 9271 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第241轮（完成）。向上跳——相邻的上一层从四条边都能进（用户口径 2026-12-31「能跳上上一层，但不能说穿墙的那种跳法」）：`FloorManager.adjacent_upper_floor` + `_nearest_floor_jump` 把相邻上一层显式加进候选（不过滤原有向上候选：round14 B2b 锁「从正下方跳最高的可见楼板」）；`_floor_entry_plan` 的「推得太远」改比落点处宠物中心（右边进不再被误拒）。新套件 `check241`（24 条），套件 216→217；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第240轮（完成）。楼层归属改用**脚底**（用户口径 2026-12-31「然后用脚底是对的」· 楼诊断·中）：模块级 `_foot_point(pet, pos=None)` = (x + w//2, y + h - 1)；`check_window_movement` 两处 `get_current_floor` 改走脚底。新套件 `check240`（15 条），套件 215→216；回显 `--update`：check232 / check182 / check185 / check186 / check190 / check191。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第239轮（完成）。`pick_insert_after_by_foot_y` 下沿并列时取 z 序更靠后的那扇当锚点（楼诊断·低「并列取 z 更前」）：`key = (bottom, -(w.get('z_order') or 0))`；`check178 A12` 语义修正（anchor 52→51，理由「宠物落在两者之后」原不成立）。新套件 `check239`（14 条），套件 214→215；回显 `--update`：check179。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第238轮（完成）。用户抽走楼板的坠落不受「落差 ≥ 2 层」门槛约束（楼诊断·中「关唯一窗口不 splat → fall_mad 被 idle 顶掉」）：`handle_gravity_fall` 落地条件多一条 `_fall_reason in FALL_MAD_REASONS` ⇒ 走 `trigger_splat()`（splat_mad 5s/3s）；层数门槛只管自己摔的。新套件 `check238`（16 条），套件 213→214；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
