@@ -12,8 +12,9 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-244` = `b5d0fbe1`（第244轮：全量审查后的第二批 bug 修复（main.py 中危 10 处））
-- **回归**：`code-quality-audit/regress/run_all.py` → **220 套件 / 9362 判据 / 全 IDENTICAL / FAIL=0**
+- **分支/提交**：`local-245` = `2f4ef832`（第245轮：全量审查后的第三批 bug 修复（modules 层 5 处 + main.py 1 处））
+- **回归**：`code-quality-audit/regress/run_all.py` → **221 套件 / 9388 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第245轮（完成）。全量审查后的第三批 bug 修复（modules 层 5 处 + main.py 1 处）：memory_system.forget_cycle 衰减基准记 decay_at（原来用 seen ⇒ 每 10s 一拍叠乘衰减）+ _reinforce 归零 · npc_intent / npc_roam 时段小时改本地时钟 _local_hour（原 UTC 偏 8 小时）· main.py 读回的 roam 继承当前 NPC_AUTONOMOUS_MOVE（关 ⇒ clear）· dr_textbox.paint_dark_box_scaled 未缩放几何跑 darkbox_blits 再整体过 _m（原偏移没按倍率）· scene_controller ctx["mood"] 补探 get_current_emotion()。新套件 `check245`（26 条），套件 220→221；check79 夹具改本地整点；回显 `--update`：check78 / check113p / check182/185/186/190/191 / check194/195。详见 `memory/project/logs/2027-01-02.md`。
 - **最近一轮**：第244轮（完成）。全量审查后的第二批 bug 修复（main.py 中危 10 处）：_npc_scene_of 委托 _npc_roam_scene_of · bond.resolve(ba.pos(), bb.pos()) · _npc_anchor_pos 调 b.pos() · _npc_body_center 读 pos() · _npc_life_gate 看 dialogue_ui._ai_inflight / is_dragging_mouse / _is_being_dragged · _on_scene_switched_npc 在 board=None 时仍 _npc_seed_bodies · 差事 dropped 补 roam.drop · _npc_interact_actor_room_xy 灵魂不可见退回桌宠窗口中心 · _floor_entry_plan 落点用 left()/top()（桌面+四边）· DESKTOP_PARTY_OFFSETS 补第 4 位 -88.0。新套件 `check244`（46 条），套件 219→220；回显 `--update`：check230（D11 源下标）/ check241（落点 y 435→400、x 567→500）/ check182/185/186/190/191（行号）。详见 `memory/project/logs/2027-01-02.md`。
 - **最近一轮**：第243轮（完成）。全量审查后的第一批 bug 修复（4 个只读子代理通读 main.py + modules，本批全在 main.py）：import json · _npc_talking 只在 text 非空时写/跟 Ralsei 说话时清 · world_of_scene 传 _scene_state · _npc_life_speak_main 回复走 _npc_say_line 并删重复 transmit/meet · 单实例 _pid_alive + _notify_already_running · save_config 合并 api_config · pop_pending_* 清 _pending_inner_acts · update_bounce 最后一帧 move。新套件 `check243`（30 条），套件 218→219；回显 `--update`：check73（场景标签生效）/ check182/185/186/190/191/195。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第242轮（完成）。`walk_induced` 不再把「新窗口盖在正在走路的宠物头上」当成「自己走上去」（楼诊断·中）：每拍记 `_cwm_prev_pos`，判据补「上一拍脚底是否已在新楼层可见区域里」（`_appeared_over`）。新套件 `check242`（15 条），套件 217→218；回显 `--update`：check190 / check195 / check232。详见 `memory/project/logs/2026-12-29.md`。
