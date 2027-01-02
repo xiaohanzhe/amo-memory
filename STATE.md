@@ -12,8 +12,9 @@
 
 ## 当前基线
 
-- **分支/提交**：`local-242` = `35a28a6b`（第242轮：walk_induced 不再把「新窗口盖在正在走路的宠物头上」当成「自己走上去」）
-- **回归**：`code-quality-audit/regress/run_all.py` → **218 套件 / 9286 判据 / 全 IDENTICAL / FAIL=0**
+- **分支/提交**：`local-243` = `7df09934`（第243轮：全量审查后的第一批 bug 修复（main.py 8 处））
+- **回归**：`code-quality-audit/regress/run_all.py` → **219 套件 / 9316 判据 / 全 IDENTICAL / FAIL=0**
+- **最近一轮**：第243轮（完成）。全量审查后的第一批 bug 修复（4 个只读子代理通读 main.py + modules，本批全在 main.py）：import json · _npc_talking 只在 text 非空时写/跟 Ralsei 说话时清 · world_of_scene 传 _scene_state · _npc_life_speak_main 回复走 _npc_say_line 并删重复 transmit/meet · 单实例 _pid_alive + _notify_already_running · save_config 合并 api_config · pop_pending_* 清 _pending_inner_acts · update_bounce 最后一帧 move。新套件 `check243`（30 条），套件 218→219；回显 `--update`：check73（场景标签生效）/ check182/185/186/190/191/195。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第242轮（完成）。`walk_induced` 不再把「新窗口盖在正在走路的宠物头上」当成「自己走上去」（楼诊断·中）：每拍记 `_cwm_prev_pos`，判据补「上一拍脚底是否已在新楼层可见区域里」（`_appeared_over`）。新套件 `check242`（15 条），套件 217→218；回显 `--update`：check190 / check195 / check232。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第241轮（完成）。向上跳——相邻的上一层从四条边都能进（用户口径 2026-12-31「能跳上上一层，但不能说穿墙的那种跳法」）：`FloorManager.adjacent_upper_floor` + `_nearest_floor_jump` 把相邻上一层显式加进候选（不过滤原有向上候选：round14 B2b 锁「从正下方跳最高的可见楼板」）；`_floor_entry_plan` 的「推得太远」改比落点处宠物中心（右边进不再被误拒）。新套件 `check241`（24 条），套件 216→217；回显 `--update`：check190。详见 `memory/project/logs/2026-12-29.md`。
 - **最近一轮**：第240轮（完成）。楼层归属改用**脚底**（用户口径 2026-12-31「然后用脚底是对的」· 楼诊断·中）：模块级 `_foot_point(pet, pos=None)` = (x + w//2, y + h - 1)；`check_window_movement` 两处 `get_current_floor` 改走脚底。新套件 `check240`（15 条），套件 215→216；回显 `--update`：check232 / check182 / check185 / check186 / check190 / check191。详见 `memory/project/logs/2026-12-29.md`。
